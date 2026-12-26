@@ -1,6 +1,6 @@
 # MCP Servers Guide
 
-`mcp_arena` ships 32 ready-to-run MCP server presets. Each preset is a `BaseMCPServer` subclass that registers its tools at construction. The `mcp_arena.presents` loader discovers them automatically: drop a `*.py` file in `mcp_arena/presents/` and `from mcp_arena.presents import YourMCPServer` works.
+`mcp_arena` ships 41 ready-to-run MCP server presets (40 classes; `gmail` re-exports `mail`'s `GmailMCPServer`). Each preset is a `BaseMCPServer` subclass that registers its tools at construction. The `mcp_arena.presents` loader discovers them automatically: drop a `*.py` file in `mcp_arena/presents/` and `from mcp_arena.presents import YourMCPServer` works.
 
 ## Contents
 
@@ -80,6 +80,8 @@ The extra column shows what to install; a blank entry means the preset is in cor
 | Gmail | `GmailMCPServer` | `mcp-arena[mail]` | OAuth; needs `credentials.json` |
 | Outlook | `OutlookMCPServer` | `mcp-arena[outlook]` | MSAL |
 | SMTP | `SMTPServer` | core | Outbound email companion |
+| Telegram | `TelegramMCPServer` | `mcp-arena[telegram]` | Bot messages, chats, updates; needs `TELEGRAM_BOT_TOKEN` |
+| Discord | `DiscordMCPServer` | `mcp-arena[discord]` | Guilds, channels, messages; needs `DISCORD_BOT_TOKEN` |
 
 ### Dev platforms
 
@@ -88,6 +90,7 @@ The extra column shows what to install; a blank entry means the preset is in cor
 | GitHub | `GithubMCPServer` | `mcp-arena[github]` |
 | GitLab | `GitLabMCPServer` | `mcp-arena[gitlab]` |
 | Bitbucket | `BitbucketMCPServer` | `mcp-arena[bitbucket]` |
+| Git (local) | `GitMCPServer` | core | Read-only status/log/diff/branches via subprocess; needs `git` on PATH |
 
 ### Productivity
 
@@ -96,6 +99,7 @@ The extra column shows what to install; a blank entry means the preset is in cor
 | Notion | `NotionMCPServer` | `mcp-arena[notion]` |
 | Confluence | `ConfluenceMCPServer` | `mcp-arena[bitbucket]` |
 | Jira | `JiraMCPServer` | `mcp-arena[bitbucket]` |
+| Linear | `LinearMCPServer` | `mcp-arena[linear]` | Issues via GraphQL; needs `LINEAR_API_KEY` |
 
 ### Data and storage
 
@@ -105,6 +109,7 @@ The extra column shows what to install; a blank entry means the preset is in cor
 | MongoDB | `MongoDBMCPServer` | `mcp-arena[mongodb]` |
 | Redis | `RedisMCPServer` | `mcp-arena[redis]` |
 | VectorDB (Chroma) | `VectorDBMCPServer` | `mcp-arena[vectordb]` |
+| SQLite | `SQLiteMCPServer` | core | Local SQLite file (stdlib); read-only by default; `SQLITE_DB_PATH` |
 
 ### Monitoring
 
@@ -141,6 +146,9 @@ The extra column shows what to install; a blank entry means the preset is in cor
 | PDF | `PDFMCPServer` | `mcp-arena[pdf]` | PyMuPDF, PyPDF2, reportlab, pdfplumber |
 | QR code | `QRCodeMCPServer` | `mcp-arena[qrcode]` | Generate and decode |
 | Spreadsheet | `SpreadsheetMCPServer` | `mcp-arena[spreadsheet]` | pandas and openpyxl |
+| Tavily (web search) | `TavilyMCPServer` | `mcp-arena[tavily]` | Search + extract for LLMs; needs `TAVILY_API_KEY` |
+| Weather | `WeatherMCPServer` | `mcp-arena[weather]` | Open-Meteo by city; no API key |
+| YouTube | `YoutubeMCPServer` | `mcp-arena[youtube]` | Search/video/channel details; needs `YOUTUBE_API_KEY` |
 
 ## 4. Custom presets
 

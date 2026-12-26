@@ -206,7 +206,7 @@ Install the agents extra: `pip install "mcp-arena[agents]"`.
 
 **Server fails to launch in stdio mode**
 
-Check that the preset's credentials are available as environment variables (for example `GITHUB_TOKEN`, `SLACK_BOT_TOKEN`, `TWILIO_AUTH_TOKEN`) or passed as constructor arguments. The subprocess inherits the parent environment.
+Check that the preset's credentials are available as environment variables (for example `GITHUB_TOKEN`, `SLACK_TOKEN`, `TWILIO_AUTH_TOKEN`) or passed as constructor arguments. The subprocess inherits the parent environment.
 
 **Async / event-loop conflict**
 

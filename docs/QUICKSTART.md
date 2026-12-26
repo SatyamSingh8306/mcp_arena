@@ -9,7 +9,7 @@ pip install "mcp-arena[agents]" langchain-openai
 pip install "mcp-arena[all]"
 ```
 
-The core package includes `LocalOperationsMCPServer`, `GenericAPIMCPServer`, and `SMTPServer`. See [Installation](INSTALLATION.md) for the full extras list.
+The core package includes five presets that need no extra: `LocalOperationsMCPServer`, `GenericAPIMCPServer`, `SMTPServer`, `SQLiteMCPServer`, and `GitMCPServer`. See [Installation](INSTALLATION.md) for the full extras list.
 
 ## 2. Run a preset server
 
@@ -110,8 +110,8 @@ Most presets read credentials from environment variables. Importing `mcp_arena` 
 
 ```text
 GITHUB_TOKEN=ghp_xxxxxxxxxxxx
-SLACK_BOT_TOKEN=xoxb-xxxxxxxxxxxx
-NOTION_API_KEY=secret_xxxxxxxxxxxx
+SLACK_TOKEN=xoxb-xxxxxxxxxxxx
+NOTION_TOKEN=secret_xxxxxxxxxxxx
 ```
 
 ## 9. Use the CLI
