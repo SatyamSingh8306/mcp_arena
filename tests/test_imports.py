@@ -24,7 +24,8 @@ class TestImports:
         "github", "gitlab", "bitbucket", "docker", "postgres", 
         "mongo", "redis", "slack", "jira", "notion", "confluence",
         "aws", "local_operation", "vectordb", "mail", "outlook", "whatsapp", "sentry",
-        "context7",
+        "context7", "telegram", "discord", "linear", "tavily", "weather", "youtube",
+        "sqlite", "git",
     ])
     def test_mcp_server_imports(self, server_name):
         """Test that all MCP servers can be imported."""

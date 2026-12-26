@@ -80,10 +80,10 @@ COMPANY_INFO = {
     "website": "https://mcparena.vercel.app/",
     "github": "https://github.com/SatyamSingh8306/mcp_arena",
     "pypi": "https://pypi.org/project/mcp-arena/",
-    "documentation": "https://mcparena.vercel.app/docs",
+    "documentation": "https://mcparena.vercel.app",
     "community": "https://github.com/SatyamSingh8306/mcp_arena/discussions",
     "issues": "https://github.com/SatyamSingh8306/mcp_arena/issues",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "license": "MIT",
     "author": "Satyam Singh",
     "tagline": "Build. Deploy. Orchestrate."

@@ -145,13 +145,17 @@ class BaseMCPServer(ABC):
 
     def _sync_registered_tools(self) -> None:
         """Sync registered tools from FastMCP for agent wrapper access."""
-        # FastMCP stores tools in _tools dict
-        if hasattr(self.mcp_server, '_tools'):
-            for name, tool_info in self.mcp_server._tools.items():
-                if isinstance(tool_info, dict) and 'fn' in tool_info:
-                    self._registered_tools[name] = tool_info['fn']
-                else:
-                    self._registered_tools[name] = tool_info
+        # Current FastMCP stores Tool objects (with `.fn`) on the tool manager;
+        # older versions used a plain `_tools` dict of dicts/callables.
+        tool_manager = getattr(self.mcp_server, "_tool_manager", None)
+        tools = getattr(tool_manager, "_tools", None) or getattr(self.mcp_server, "_tools", None) or {}
+        for name, tool_info in tools.items():
+            if isinstance(tool_info, dict) and 'fn' in tool_info:
+                self._registered_tools[name] = tool_info['fn']
+            elif hasattr(tool_info, 'fn'):
+                self._registered_tools[name] = tool_info.fn
+            else:
+                self._registered_tools[name] = tool_info
 
     def get_registered_tools(self) -> List[str]:
         """Get list of registered tool names.

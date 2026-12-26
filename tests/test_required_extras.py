@@ -50,6 +50,7 @@ class TestPresetStamps:
         "local_operation", "mail", "mongo", "notification", "notion", "outlook",
         "pdf", "postgres", "qrcode", "redis", "screencapture", "slack", "smtp",
         "spreadsheet", "sentry", "context7", "vectordb", "video", "webscraping", "whatsapp",
+        "telegram", "discord", "linear", "tavily", "weather", "youtube", "sqlite", "git",
     ])
     def test_preset_has_required_extras_attr(self, module):
         import importlib

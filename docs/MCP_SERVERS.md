@@ -4,13 +4,15 @@ Reference for the presets that ship with `mcp_arena`: what each one does, which 
 
 ## Core presets
 
-Three general-purpose presets ship in the core package:
+Five general-purpose presets ship in the core package:
 
 | Preset | Class | Purpose |
 | --- | --- | --- |
 | Local operations | `LocalOperationsMCPServer` | File, system, and process tools |
 | Generic API | `GenericAPIMCPServer` | Arbitrary HTTP requests |
 | SMTP | `SMTPServer` | Outbound email via any SMTP server |
+| SQLite | `SQLiteMCPServer` | Query a local SQLite database (stdlib; read-only by default) |
+| Git | `GitMCPServer` | Read-only inspection of a local git repository (stdlib) |
 
 ```bash
 pip install mcp-arena
@@ -26,7 +28,7 @@ Install it with:    pip install "mcp-arena[pdf]"
 
 ## Available presets
 
-The lazy loader in `mcp_arena.presents` discovers every class whose name ends in `Server`. As of 0.5.0 the following presets ship:
+The lazy loader in `mcp_arena.presents` discovers every class whose name ends in `Server`. As of 0.6.0 the following presets ship:
 
 | # | Module | Class | Extra |
 | - | ------ | ----- | ----- |
@@ -38,39 +40,47 @@ The lazy loader in `mcp_arena.presents` discovers every class whose name ends in
 | 5 | `smtp` | `SMTPServer` | core |
 | 6 | `mail` | `GmailMCPServer` | `mcp-arena[mail]` |
 | 7 | `notification` | `NotificationMCPServer` | `mcp-arena[notification]` |
+| 8 | `telegram` | `TelegramMCPServer` | `mcp-arena[telegram]` |
+| 9 | `discord` | `DiscordMCPServer` | `mcp-arena[discord]` |
 | **Dev platforms** | | | |
-| 8 | `github` | `GithubMCPServer` | `mcp-arena[github]` |
-| 9 | `gitlab` | `GitLabMCPServer` | `mcp-arena[gitlab]` |
-| 10 | `bitbucket` | `BitbucketMCPServer` | `mcp-arena[bitbucket]` |
+| 10 | `github` | `GithubMCPServer` | `mcp-arena[github]` |
+| 11 | `gitlab` | `GitLabMCPServer` | `mcp-arena[gitlab]` |
+| 12 | `bitbucket` | `BitbucketMCPServer` | `mcp-arena[bitbucket]` |
+| 13 | `git` | `GitMCPServer` | core |
 | **Productivity** | | | |
-| 11 | `notion` | `NotionMCPServer` | `mcp-arena[notion]` |
-| 12 | `confluence` | `ConfluenceMCPServer` | `mcp-arena[bitbucket]` |
-| 13 | `jira` | `JiraMCPServer` | `mcp-arena[bitbucket]` |
+| 14 | `notion` | `NotionMCPServer` | `mcp-arena[notion]` |
+| 15 | `confluence` | `ConfluenceMCPServer` | `mcp-arena[bitbucket]` |
+| 16 | `jira` | `JiraMCPServer` | `mcp-arena[bitbucket]` |
+| 17 | `linear` | `LinearMCPServer` | `mcp-arena[linear]` |
 | **Data and storage** | | | |
-| 14 | `postgres` | `PostgresMCPServer` | `mcp-arena[postgres]` |
-| 15 | `mongo` | `MongoDBMCPServer` | `mcp-arena[mongodb]` |
-| 16 | `redis` | `RedisMCPServer` | `mcp-arena[redis]` |
-| 17 | `vectordb` | `VectorDBMCPServer` | `mcp-arena[vectordb]` |
+| 18 | `postgres` | `PostgresMCPServer` | `mcp-arena[postgres]` |
+| 19 | `mongo` | `MongoDBMCPServer` | `mcp-arena[mongodb]` |
+| 20 | `redis` | `RedisMCPServer` | `mcp-arena[redis]` |
+| 21 | `vectordb` | `VectorDBMCPServer` | `mcp-arena[vectordb]` |
+| 22 | `sqlite` | `SQLiteMCPServer` | core |
 | **Monitoring** | | | |
-| 18 | `sentry` | `SentryMCPServer` | `mcp-arena[sentry]` |
+| 23 | `sentry` | `SentryMCPServer` | `mcp-arena[sentry]` |
 | **AI and documentation** | | | |
-| 19 | `context7` | `Context7MCPServer` | `mcp-arena[context7]` |
+| 24 | `context7` | `Context7MCPServer` | `mcp-arena[context7]` |
 | **Cloud and OS** | | | |
-| 20 | `aws` | `S3MCPServer` | `mcp-arena[cloudstorage]` |
-| 21 | `cloudstorage` | `CloudStorageMCPServer` | `mcp-arena[cloudstorage]` |
-| 22 | `docker` | `DockerMCPServer` | `mcp-arena[docker]` |
-| 23 | `local_operation` | `LocalOperationsMCPServer` | core |
-| 24 | `screencapture` | `ScreenCaptureMCPServer` | `mcp-arena[screencapture]` |
+| 25 | `aws` | `S3MCPServer` | `mcp-arena[cloudstorage]` |
+| 26 | `cloudstorage` | `CloudStorageMCPServer` | `mcp-arena[cloudstorage]` |
+| 27 | `docker` | `DockerMCPServer` | `mcp-arena[docker]` |
+| 28 | `local_operation` | `LocalOperationsMCPServer` | core |
+| 29 | `screencapture` | `ScreenCaptureMCPServer` | `mcp-arena[screencapture]` |
 | **Browser, web, and media** | | | |
-| 25 | `browser` | `BrowserMCPServer` | `mcp-arena[browser]` |
-| 26 | `webscraping` | `WebScrapingMCPServer` | `mcp-arena[webscraping]` |
-| 27 | `generic_api` | `GenericAPIMCPServer` | core |
-| 28 | `image` | `ImageMCPServer` | `mcp-arena[image]` |
-| 29 | `video` | `VideoMCPServer` | `mcp-arena[video]` |
-| 30 | `audio` | `AudioMCPServer` | `mcp-arena[audio]` |
-| 31 | `pdf` | `PDFMCPServer` | `mcp-arena[pdf]` |
-| 32 | `qrcode` | `QRCodeMCPServer` | `mcp-arena[qrcode]` |
-| 33 | `spreadsheet` | `SpreadsheetMCPServer` | `mcp-arena[spreadsheet]` |
+| 30 | `browser` | `BrowserMCPServer` | `mcp-arena[browser]` |
+| 31 | `webscraping` | `WebScrapingMCPServer` | `mcp-arena[webscraping]` |
+| 32 | `generic_api` | `GenericAPIMCPServer` | core |
+| 33 | `image` | `ImageMCPServer` | `mcp-arena[image]` |
+| 34 | `video` | `VideoMCPServer` | `mcp-arena[video]` |
+| 35 | `audio` | `AudioMCPServer` | `mcp-arena[audio]` |
+| 36 | `pdf` | `PDFMCPServer` | `mcp-arena[pdf]` |
+| 37 | `qrcode` | `QRCodeMCPServer` | `mcp-arena[qrcode]` |
+| 38 | `spreadsheet` | `SpreadsheetMCPServer` | `mcp-arena[spreadsheet]` |
+| 39 | `tavily` | `TavilyMCPServer` | `mcp-arena[tavily]` |
+| 40 | `weather` | `WeatherMCPServer` | `mcp-arena[weather]` |
+| 41 | `youtube` | `YoutubeMCPServer` | `mcp-arena[youtube]` |
 
 Adding a new `<name>.py` to `mcp_arena/presents/` makes it appear in the loader automatically. See [Custom presets](MCP_SERVERS_GUIDE.md#4-custom-presets).
 
@@ -168,10 +178,18 @@ Most presets accept credentials as constructor arguments or read them from envir
 | `vectordb` | Constructor arguments; `OPENAI_API_KEY` for embeddings |
 | `sentry` | `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` |
 | `context7` | `CONTEXT7_API_KEY` (optional) |
+| `telegram` | `TELEGRAM_BOT_TOKEN` |
+| `discord` | `DISCORD_BOT_TOKEN` |
+| `linear` | `LINEAR_API_KEY` |
+| `tavily` | `TAVILY_API_KEY` |
+| `weather` | None (Open-Meteo needs no key) |
+| `youtube` | `YOUTUBE_API_KEY` |
+| `sqlite` | `SQLITE_DB_PATH` (optional; defaults to `database.db`) |
+| `git` | `GIT_REPO_PATH` (optional; defaults to `.`) |
 | `aws` | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `S3_BUCKET_NAME` |
 | `cloudstorage` | `GCS_PROJECT_ID`, `GCS_BUCKET_NAME`, `GOOGLE_APPLICATION_CREDENTIALS` |
 | `docker` | Docker socket and configuration |
-| `local_operation`, `screencapture`, `browser`, `webscraping`, `generic_api`, `image`, `video`, `audio`, `pdf`, `qrcode`, `spreadsheet` | None |
+| `local_operation`, `screencapture`, `browser`, `webscraping`, `generic_api`, `image`, `video`, `audio`, `pdf`, `qrcode`, `spreadsheet`, `weather` | None |
 
 ## Recipes
 
@@ -251,8 +269,26 @@ pip install "mcp-arena[cloudstorage,docker,screencapture]"
 ### Browser, web, and media
 
 ```bash
-pip install "mcp-arena[browser,webscraping,image,video,audio,pdf,qrcode,spreadsheet]"
+pip install "mcp-arena[browser,webscraping,image,video,audio,pdf,qrcode,spreadsheet,tavily,weather,youtube]"
 ```
+
+### Messaging, issues, and local tools
+
+```bash
+pip install "mcp-arena[telegram,discord,linear]"
+```
+
+```python
+from mcp_arena.presents.git import GitMCPServer
+from mcp_arena.presents.sqlite import SQLiteMCPServer
+from mcp_arena.presents.telegram import TelegramMCPServer
+
+GitMCPServer(repo_path=".").run()          # core, stdlib only
+SQLiteMCPServer(db_path="app.db").run()    # core, stdlib only, read-only
+TelegramMCPServer().run()                  # reads TELEGRAM_BOT_TOKEN
+```
+
+`WeatherMCPServer` needs no API key (Open-Meteo) and `TavilyMCPServer` registers `web_search` and `extract_content`.
 
 ## Transports
 

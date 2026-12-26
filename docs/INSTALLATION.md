@@ -8,13 +8,15 @@ Python 3.12 or newer.
 pip install mcp-arena
 ```
 
-Three general-purpose presets ship in the core package, so no extra is needed to run a real MCP server:
+Five general-purpose presets ship in the core package, so no extra is needed to run a real MCP server:
 
 | Preset | Class | Purpose |
 | --- | --- | --- |
 | Local operations | `LocalOperationsMCPServer` | File, system, and process tools (`psutil`, `pyautogui`) |
 | Generic API | `GenericAPIMCPServer` | Arbitrary HTTP requests (`httpx`) |
 | SMTP | `SMTPServer` | Outbound email via any SMTP server (stdlib) |
+| SQLite | `SQLiteMCPServer` | Local SQLite database queries (stdlib, read-only by default) |
+| Git | `GitMCPServer` | Read-only local git repository inspection (stdlib; needs `git` on PATH) |
 
 Also included: `BaseMCPServer`, the lazy `mcp_arena.presents` loader, `make_mcp_agent`, `ToolRegistry`, `BaseTool`, and the `mcp-arena` CLI.
 
@@ -63,6 +65,14 @@ Each preset has an extra. `local_operation`, `generic_api`, and `screencapture` 
 | `cloudstorage` | `boto3`, `google-cloud-storage` |
 | `sentry` | `httpx` |
 | `context7` | `httpx` |
+| `telegram` | `httpx` |
+| `discord` | `httpx` |
+| `linear` | `httpx` |
+| `tavily` | `httpx` |
+| `weather` | `httpx` |
+| `youtube` | `httpx` |
+| `sqlite` | No-op alias (preset is in core, stdlib only) |
+| `git` | No-op alias (preset is in core, stdlib only; needs `git` on PATH) |
 | `vectordb` | `chromadb`, `sentence-transformers`, `langchain-pinecone` |
 | `generic_api` | No-op alias (preset is in core) |
 
