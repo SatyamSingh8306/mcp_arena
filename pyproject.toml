@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mcp_arena"
-version = "0.5.0"
+version = "0.6.0"
 description = "A Python library for building Model Context Protocol (MCP) servers with ready-to-run presets."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -168,6 +168,35 @@ context7 = [
     "httpx>=0.27",
 ]
 
+telegram = [
+    "httpx>=0.27",
+]
+
+discord = [
+    "httpx>=0.27",
+]
+
+linear = [
+    "httpx>=0.27",
+]
+
+tavily = [
+    "httpx>=0.27",
+]
+
+weather = [
+    "httpx>=0.27",
+]
+
+youtube = [
+    "httpx>=0.27",
+]
+
+# stdlib-only presets (no-op aliases; presets ship in core)
+sqlite = []
+
+git = []
+
 generic_api = []
 
 mail = [
@@ -186,7 +215,7 @@ dev = [
 ]
 
 all = [
-    "mcp_arena[agents,vectordb,github,gitlab,bitbucket,notion,postgres,mongodb,redis,docker,kubernetes,communication,sentry,context7]",
+    "mcp_arena[agents,vectordb,github,gitlab,bitbucket,notion,postgres,mongodb,redis,docker,kubernetes,communication,sentry,context7,telegram,discord,linear,tavily,weather,youtube,sqlite,git]",
     "mcp_arena[browser,image,video,audio,pdf,qrcode,webscraping,spreadsheet,notification,screencapture,cloudstorage,mail]",
 ]
 
@@ -200,6 +229,7 @@ mcp-arena = "mcp_arena.cli:app"
 
 [project.urls]
 Homepage = "https://github.com/SatyamSingh8306/mcp_arena"
+Documentation = "https://mcparena.vercel.app"
 Repository = "https://github.com/SatyamSingh8306/mcp_arena"
 Issues = "https://github.com/SatyamSingh8306/mcp_arena/issues"
 

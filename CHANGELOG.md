@@ -2,6 +2,32 @@
 
 All notable changes to `mcp_arena` are documented here. Versions follow [SemVer](https://semver.org/). This project is pre-1.0, so breaking changes may land in minor versions.
 
+## [0.6.0] - 2026-12-26
+
+### Added
+
+Eight new MCP server presets in `mcp_arena.presents`, all following the `sentry`/`context7` pattern (`httpx` extra, or stdlib-only core presets) and discoverable through the lazy loader and CLI:
+
+- `TelegramMCPServer` (`telegram.py`, extra `telegram`) — `send_message`, `get_updates`, `get_chat`, `get_me` via the Telegram Bot API. Auth: `TELEGRAM_BOT_TOKEN`.
+- `DiscordMCPServer` (`discord.py`, extra `discord`) — `list_guilds`, `list_channels`, `get_channel_messages`, `send_message`, `get_current_user`. Auth: `DISCORD_BOT_TOKEN`.
+- `LinearMCPServer` (`linear.py`, extra `linear`) — `list_issues`, `search_issues`, `get_issue`, `create_issue` via the Linear GraphQL API. Auth: `LINEAR_API_KEY`.
+- `TavilyMCPServer` (`tavily.py`, extra `tavily`) — `web_search` (ranked results plus optional synthesized answer), `extract_content`. Auth: `TAVILY_API_KEY`.
+- `WeatherMCPServer` (`weather.py`, extra `weather`) — `search_cities`, `get_current_weather`, `get_forecast` via Open-Meteo. No API key needed.
+- `YoutubeMCPServer` (`youtube.py`, extra `youtube`) — `search_videos`, `get_video_details`, `get_channel_videos`, `get_channel_details` via the YouTube Data API v3. Auth: `YOUTUBE_API_KEY`.
+- `SQLiteMCPServer` (`sqlite.py`, core/stdlib) — `list_tables`, `describe_table`, `run_query`, `execute_statement` for a local SQLite file. Read-only by default. Auth/path: `SQLITE_DB_PATH`.
+- `GitMCPServer` (`git.py`, core/stdlib) — read-only `git_status`, `git_log`, `git_diff`, `list_branches`, `git_show` against a local repository. Path: `GIT_REPO_PATH`.
+
+All six HTTP presets are included in `mcp-arena[all]`; `sqlite` and `git` ship in core like `local_operation`/`generic_api`/`smtp`. `tests/test_new_presets.py` covers registration, credential handling, request wiring, error reporting, real SQLite queries, and a real temporary git repository.
+
+### Fixed
+
+- `BaseMCPServer._sync_registered_tools` now reads tools from FastMCP's tool manager (`_tool_manager._tools`, `Tool.fn`), so `get_registered_tools()` and the agent wrapper/`ToolRegistry` actually see registered tools on current `mcp` versions (previously they silently saw none).
+
+### Changed
+
+- Version set to `0.6.0` in `pyproject.toml`, `mcp_arena.__version__`, the CLI `about` output, and the README badge.
+- Documentation website [https://mcparena.vercel.app](https://mcparena.vercel.app) added to the package metadata (`[project.urls] Documentation`, shown on PyPI), the README, and the CLI; the CLI's previous `/docs` URL (which 404s) now points at the site root.
+
 ## [0.5.0] - 2026-11-22
 
 Headline: two new MCP server presets, `SentryMCPServer` and `Context7MCPServer`. This is an additive, backwards-compatible minor update. Both presets are discoverable through the CLI and lazy loader, and no existing preset changes behavior.

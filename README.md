@@ -1,11 +1,13 @@
 # mcp_arena
 
 [![PyPI](https://img.shields.io/pypi/v/mcp-arena.svg)](https://pypi.org/project/mcp-arena/)
-[![Version](https://img.shields.io/badge/version-0.5.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.6.0-blue.svg)](CHANGELOG.md)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 `mcp_arena` is a Python library for building [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers. It ships 30+ ready-to-run presets and a small base class for writing your own. Servers speak standard MCP over stdio, SSE, or streamable HTTP, so any MCP-compatible client can connect to them.
+
+**Documentation website:** [https://mcparena.vercel.app](https://mcparena.vercel.app)
 
 ## Features
 
@@ -23,7 +25,7 @@ Requires Python 3.12 or newer.
 pip install mcp-arena
 ```
 
-The core install includes three presets that work immediately: `LocalOperationsMCPServer`, `GenericAPIMCPServer`, and `SMTPServer`. All other presets are optional extras:
+The core install includes five presets that work immediately: `LocalOperationsMCPServer`, `GenericAPIMCPServer`, `SMTPServer`, `SQLiteMCPServer`, and `GitMCPServer`. All other presets are optional extras:
 
 ```bash
 pip install "mcp-arena[github]"
@@ -150,19 +152,19 @@ Each row lists the extra to install. Presets marked *core* ship with `pip instal
 
 ### Communication
 
-`slack`, `whatsapp`, `gmail`, `outlook`, `smtp`, `mail`, `notification`
+`slack`, `whatsapp`, `gmail`, `outlook`, `smtp`, `mail`, `notification`, `telegram`, `discord`
 
 ### Dev platforms
 
-`github`, `gitlab`, `bitbucket`
+`github`, `gitlab`, `bitbucket`, `git` (core, local repositories)
 
 ### Productivity
 
-`notion`, `confluence`, `jira`
+`notion`, `confluence`, `jira`, `linear`
 
 ### Data and storage
 
-`postgres`, `mongo`, `redis`, `vectordb`
+`postgres`, `mongo`, `redis`, `vectordb`, `sqlite` (core)
 
 ### Monitoring and documentation
 
@@ -181,12 +183,13 @@ server.run()
 
 ### Browser, web, and media
 
-`browser`, `webscraping`, `generic_api` (core), `image`, `video`, `audio`, `pdf`, `qrcode`, `spreadsheet`
+`browser`, `webscraping`, `generic_api` (core), `image`, `video`, `audio`, `pdf`, `qrcode`, `spreadsheet`, `tavily` (web search), `weather` (no key needed), `youtube`
 
 See [MCP Servers](docs/MCP_SERVERS.md) for the full preset table, required extras, and environment variables, or [MCP Servers Guide](docs/MCP_SERVERS_GUIDE.md) for constructor options and custom presets.
 
 ## Documentation
 
+- [Documentation website](https://mcparena.vercel.app) — the hosted `mcp_arena` documentation
 - [Installation Guide](docs/INSTALLATION.md) — extras reference and verification steps
 - [Quick Start](docs/QUICKSTART.md) — short walkthrough
 - [MCP Servers](docs/MCP_SERVERS.md) — presets, extras, credentials, CLI
