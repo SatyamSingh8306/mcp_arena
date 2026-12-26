@@ -167,7 +167,7 @@ Most presets accept credentials as constructor arguments or read them from envir
 | `notion` | `NOTION_TOKEN` |
 | `confluence` | `CONFLUENCE_USERNAME`, `CONFLUENCE_PASSWORD` |
 | `jira` | `JIRA_USERNAME`, `JIRA_PASSWORD` |
-| `slack` | `SLACK_BOT_TOKEN` or `SLACK_TOKEN` |
+| `slack` | `SLACK_TOKEN` (or constructor `token`/`bot_token`) |
 | `whatsapp` | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_NUMBER` |
 | `gmail` | `GMAIL_CREDENTIALS_PATH` |
 | `outlook` | Set via constructor (MSAL) |
@@ -189,7 +189,7 @@ Most presets accept credentials as constructor arguments or read them from envir
 | `aws` | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `S3_BUCKET_NAME` |
 | `cloudstorage` | `GCS_PROJECT_ID`, `GCS_BUCKET_NAME`, `GOOGLE_APPLICATION_CREDENTIALS` |
 | `docker` | Docker socket and configuration |
-| `local_operation`, `screencapture`, `browser`, `webscraping`, `generic_api`, `image`, `video`, `audio`, `pdf`, `qrcode`, `spreadsheet`, `weather` | None |
+| `local_operation`, `screencapture`, `browser`, `webscraping`, `generic_api`, `image`, `video`, `audio`, `pdf`, `qrcode`, `spreadsheet` | None |
 
 ## Recipes
 
